@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- U-CAR-02 主启动文件 -->
+
+    <!-- 参数配置 -->
+    <arg name="use_sim" default="false" doc="Use simulation mode"/>
+    <arg name="debug" default="false" doc="Enable debug mode"/>
+
+    <!-- 机器人描述 -->
+    <include file="$(find ucar_02_description)/launch/description.launch"/>
+
+    <!-- 语音模块 -->
+    <include file="$(find ucar_02_voice)/launch/voice.launch"/>
+
+    <!-- 视觉模块 -->
+    <include file="$(find ucar_02_vision)/launch/vision.launch"/>
+
+    <!-- 导航模块 -->
+    <include file="$(find ucar_02_navigation)/launch/navigation.launch">
+        <arg name="use_sim" value="$(arg use_sim)"/>
+    </include>
+
+    <!-- 任务管理模块 -->
+    <include file="$(find ucar_02_tasks)/launch/tasks.launch"/>
+
+    <!-- 节点管理器 -->
+    <node pkg="ucar_02_bringup" type="main_controller.py" name="main_controller" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+    </node>
+
+</launch>

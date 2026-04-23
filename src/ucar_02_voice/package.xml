@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>ucar_02_voice</name>
+  <version>1.0.0</version>
+  <description>Voice interaction module using iFlytek SDK for U-CAR-02</description>
+
+  <maintainer email="user@example.com">Competition Team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sound_play</exec_depend>
+
+  <export>
+  </export>
+</package>

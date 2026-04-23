@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- 仿真模式启动文件 -->
+
+    <arg name="world_name" default="$(find ucar_02_simulation)/worlds/competition.world"/>
+
+    <!-- 启动Gazebo仿真环境 -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="world_name" value="$(arg world_name)"/>
+        <arg name="paused" value="false"/>
+        <arg name="use_sim_time" value="true"/>
+        <arg name="gui" value="true"/>
+        <arg name="headless" value="false"/>
+    </include>
+
+    <!-- 在Gazebo中生成机器人 -->
+    <include file="$(find ucar_02_description)/launch/spawn.launch"/>
+
+    <!-- 主控制启动 -->
+    <include file="$(find ucar_02_bringup)/launch/ucar_02.launch">
+        <arg name="use_sim" value="true"/>
+    </include>
+
+</launch>

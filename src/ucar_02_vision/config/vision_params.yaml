@@ -1,0 +1,55 @@
+# 视觉模块参数配置
+
+# 摄像头参数
+camera:
+  device: 0                    # 摄像头设备号
+  width: 640                   # 图像宽度
+  height: 480                  # 图像高度
+  fps: 30                      # 帧率
+  exposure: -1                 # 曝光 (-1:自动)
+
+# 二维码识别参数
+qrcode:
+  enabled: true
+  detection_area: [0.2, 0.2, 0.8, 0.8]  # 检测区域 [x1, y1, x2, y2] (比例)
+  min_size: 50                          # 最小二维码尺寸 (像素)
+  timeout: 5.0                          # 识别超时 (秒)
+
+# 物体识别参数
+object:
+  enabled: true
+  model_path: "$(find ucar_02_vision)/models/MobileNetSSD_deploy.caffemodel"
+  label_path: "$(find ucar_02_vision)/models/object_labels.txt"
+  confidence_threshold: 0.6
+  detection_classes: ["bottle", "chair", "person", "car", "dog"]
+
+# 路标识别参数
+road_sign:
+  enabled: true
+  template_path: "$(find ucar_02_vision)/templates/"
+  match_threshold: 0.8
+  signs:
+    - name: "green_light"
+      file: "green_light.png"
+      color: "green"
+    - name: "red_light"
+      file: "red_light.png"
+      color: "red"
+
+# 视觉巡线参数
+line_following:
+  enabled: true
+  roi: [0, 240, 640, 240]      # ROI区域 [x, y, width, height]
+  line_color: "white"          # 巡线颜色
+  line_width_range: [10, 30]   # 线宽范围 (像素)
+  pid:
+    kp: 0.5
+    ki: 0.01
+    kd: 0.1
+
+# 图像处理参数
+image_processing:
+  resize_factor: 0.5           # 图像缩放因子
+  blur_kernel: 5               # 模糊核大小
+  canny_threshold1: 50         # Canny边缘检测阈值1
+  canny_threshold2: 150        # Canny边缘检测阈值2

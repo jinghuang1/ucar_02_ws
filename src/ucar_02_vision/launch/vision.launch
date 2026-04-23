@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- 视觉模块启动文件 -->
+
+    <arg name="debug" default="false"/>
+    <arg name="camera_device" default="0"/>
+
+    <!-- 摄像头驱动节点 -->
+    <node pkg="usb_cam" type="usb_cam_node" name="usb_cam" output="screen">
+        <param name="video_device" value="/dev/video$(arg camera_device)"/>
+        <param name="image_width" value="640"/>
+        <param name="image_height" value="480"/>
+        <param name="pixel_format" value="yuyv"/>
+        <param name="camera_frame_id" value="usb_cam"/>
+        <param name="io_method" value="mmap"/>
+    </node>
+
+    <!-- 二维码识别节点 -->
+    <node pkg="ucar_02_vision" type="qrcode_detector.py" name="qrcode_detector" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+        <rosparam file="$(find ucar_02_vision)/config/vision_params.yaml" command="load"/>
+    </node>
+
+    <!-- 物体识别节点 -->
+    <node pkg="ucar_02_vision" type="object_detector.py" name="object_detector" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+        <rosparam file="$(find ucar_02_vision)/config/vision_params.yaml" command="load"/>
+    </node>
+
+    <!-- 路标识别节点 -->
+    <node pkg="ucar_02_vision" type="road_sign_detector.py" name="road_sign_detector" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+        <rosparam file="$(find ucar_02_vision)/config/vision_params.yaml" command="load"/>
+    </node>
+
+    <!-- 视觉巡线节点 -->
+    <node pkg="ucar_02_vision" type="line_follower.py" name="line_follower" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+        <rosparam file="$(find ucar_02_vision)/config/vision_params.yaml" command="load"/>
+    </node>
+
+    <!-- 视觉管理节点 -->
+    <node pkg="ucar_02_vision" type="vision_manager.py" name="vision_manager" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+        <rosparam file="$(find ucar_02_vision)/config/vision_params.yaml" command="load"/>
+    </node>
+
+</launch>

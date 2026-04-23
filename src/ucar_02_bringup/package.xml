@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>ucar_02_bringup</name>
+  <version>1.0.0</version>
+  <description>Startup package for iFlytek U-CAR-02 competition robot</description>
+
+  <maintainer email="user@example.com">Competition Team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>actionlib_msgs</exec_depend>
+
+  <export>
+  </export>
+</package>

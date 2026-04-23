@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- 导航模块启动文件 -->
+
+    <arg name="use_sim" default="false"/>
+    <arg name="debug" default="false"/>
+
+    <!-- 地图服务器 -->
+    <node pkg="map_server" type="map_server" name="map_server"
+          args="$(find ucar_02_navigation)/maps/competition.yaml" output="screen">
+        <param name="frame_id" value="map"/>
+    </node>
+
+    <!-- AMCL定位 -->
+    <node pkg="amcl" type="amcl" name="amcl" output="screen">
+        <rosparam file="$(find ucar_02_navigation)/config/amcl_params.yaml" command="load"/>
+        <param name="use_map_topic" value="true"/>
+        <param name="initial_pose_x" value="0.0"/>
+        <param name="initial_pose_y" value="0.0"/>
+        <param name="initial_pose_a" value="0.0"/>
+    </node>
+
+    <!-- move_base导航栈 -->
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+        <rosparam file="$(find ucar_02_navigation)/config/costmap_common_params.yaml" command="load" ns="global_costmap"/>
+        <rosparam file="$(find ucar_02_navigation)/config/costmap_common_params.yaml" command="load" ns="local_costmap"/>
+        <rosparam file="$(find ucar_02_navigation)/config/local_costmap_params.yaml" command="load"/>
+        <rosparam file="$(find ucar_02_navigation)/config/global_costmap_params.yaml" command="load"/>
+        <rosparam file="$(find ucar_02_navigation)/config/base_local_planner_params.yaml" command="load"/>
+
+        <param name="base_global_planner" value="navfn/NavfnROS"/>
+        <param name="base_local_planner" value="dwa_local_planner/DWAPlannerROS"/>
+        <param name="controller_frequency" value="10.0"/>
+        <param name="planner_patience" value="5.0"/>
+        <param name="controller_patience" value="15.0"/>
+        <param name="recovery_behavior_enabled" value="true"/>
+        <param name="clearing_rotation_allowed" value="true"/>
+    </node>
+
+    <!-- 导航管理节点 -->
+    <node pkg="ucar_02_navigation" type="navigation_manager.py" name="navigation_manager" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+        <rosparam file="$(find ucar_02_navigation)/config/navigation_params.yaml" command="load"/>
+    </node>
+
+    <!-- 障碍物避障节点 -->
+    <node pkg="ucar_02_navigation" type="obstacle_avoider.py" name="obstacle_avoider" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+    </node>
+
+</launch>

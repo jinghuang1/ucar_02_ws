@@ -1,0 +1,76 @@
+# U-CAR-02 竞赛参数配置
+
+# 场地参数
+field:
+  total_size: [5.0, 5.0]  # 场地总尺寸 (m)
+  grid_size: 0.5          # 网格尺寸 (m)
+
+# 各区域位置 (网格坐标)
+areas:
+  start: [10, 1]              # 启动区
+  task_receive: [9, 3]        # 任务领取区
+  pick_area: []               # 拣货区
+  wait_area: [3, 3]           # 任务等待区
+  road_sign: []               # 路标识别区
+  delivery_entry_1: [3, 6]    # 送货入口1
+  delivery_entry_2: [3, 10]   # 送货入口2
+  goal: [10, 8]               # 终点
+
+# 物品价格表
+items:
+  # 水果类
+  apple:
+    type: fruit
+    price: 3.5
+  banana:
+    type: fruit
+    price: 4.0
+  orange:
+    type: fruit
+    price: 3.0
+
+  # 蔬菜类
+  tomato:
+    type: vegetable
+    price: 2.5
+  cucumber:
+    type: vegetable
+    price: 2.0
+  carrot:
+    type: vegetable
+    price: 1.5
+
+  # 饮料类
+  water:
+    type: drink
+    price: 1.5
+  juice:
+    type: drink
+    price: 3.0
+  cola:
+    type: drink
+    price: 2.5
+
+  # 甜品类
+  cake:
+    type: dessert
+    price: 5.0
+  cookie:
+    type: dessert
+    price: 4.0
+  icecream:
+    type: dessert
+    price: 4.5
+
+# 任务参数
+mission:
+  budget: 20.0           # 初始预算 (元)
+  sim_timeout: 180       # 仿真任务超时 (秒)
+  startup_timeout: 60    # 启动超时 (秒)
+  stop_timeout: 60       # 停止超时 (秒)
+  collision_timeout: 30  # 碰撞超时 (秒)
+
+# 语音参数
+voice:
+  wakeup_word: "小飞小飞快速出发执行任务"
+  language: "zh_CN"
