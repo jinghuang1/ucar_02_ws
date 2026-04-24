@@ -35,6 +35,9 @@
         <param name="controller_patience" value="15.0"/>
         <param name="recovery_behavior_enabled" value="true"/>
         <param name="clearing_rotation_allowed" value="true"/>
+
+        <!-- 将move_base的cmd_vel重映射到复用器输入 -->
+        <remap from="/cmd_vel" to="/cmd_vel_nav"/>
     </node>
 
     <!-- 导航管理节点 -->

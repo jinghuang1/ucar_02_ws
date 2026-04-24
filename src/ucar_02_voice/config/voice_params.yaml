@@ -1,26 +1,27 @@
 # 讯飞语音参数配置
+# 部署前需填入实际的讯飞开放平台凭证 (https://console.xfyun.cn/)
 
-# SDK认证信息
+# SDK认证信息 —— 请在此处填入你的凭证
 xfyun:
-  app_id: "YOUR_APP_ID"
-  api_key: "YOUR_API_KEY"
-  api_secret: "YOUR_API_SECRET"
+  app_id: ""      # 讯飞控制台获取
+  api_key: ""     # 讯飞控制台获取
+  api_secret: ""  # 讯飞控制台获取
 
 # 唤醒配置
 wakeup:
   word: "小飞小飞快速出发执行任务"
-  sensitivity: 0.5
+  sensitivity: 0.5     # 0.0~1.0, 值越低越容易被唤醒
 
-# ASR配置
+# ASR配置 (语音听写)
 asr:
   language: "zh_cn"
   accent: "mandarin"
-  domain: "iat"
-  vad_eos: 2000  # 静音检测超时 (ms)
+  domain: "iat"        # iat: 语音听写
+  vad_eos: 2000        # 静音检测超时 (ms)
 
-# TTS配置
+# TTS配置 (语音合成)
 tts:
-  voice_name: "xiaoyan"  # 发音人
-  speed: 50              # 语速
-  volume: 50             # 音量
-  pitch: 50              # 音高
+  voice_name: "xiaoyan"  # 发音人: xiaoyan(女), xiaofeng(男)
+  speed: 50              # 语速 0~100
+  volume: 50             # 音量 0~100
+  pitch: 50              # 音高 0~100

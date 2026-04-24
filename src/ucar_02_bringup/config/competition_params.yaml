@@ -1,76 +1,92 @@
 # U-CAR-02 竞赛参数配置
+# 与 simulation/competition.world 对齐
 
-# 场地参数
+# 场地参数 - 5m × 5m 城市生活场景场地
 field:
-  total_size: [5.0, 5.0]  # 场地总尺寸 (m)
-  grid_size: 0.5          # 网格尺寸 (m)
+  total_size: [5.0, 5.0]   # 场地总尺寸 (m)
+  wall_height: 1.0          # 围墙高度 (m)
 
-# 各区域位置 (网格坐标)
+# 各区域位置 (米制坐标) - 与 navigation_params.yaml 和 competition.world 保持一致
 areas:
-  start: [10, 1]              # 启动区
-  task_receive: [9, 3]        # 任务领取区
-  pick_area: []               # 拣货区
-  wait_area: [3, 3]           # 任务等待区
-  road_sign: []               # 路标识别区
-  delivery_entry_1: [3, 6]    # 送货入口1
-  delivery_entry_2: [3, 10]   # 送货入口2
-  goal: [10, 8]               # 终点
+  start: [-2.0, -2.0]               # 启动区 (绿色)
+  task_receive: [-2.0, 0.0]         # 任务领取区 (蓝色) - 二维码
+  pick_area: [0.0, 2.0]             # 拣货区 (黄色) - 物品识别
+  wait_area: [0.0, 1.0]             # 任务等待区
+  road_sign: [2.0, 0.0]             # 路标识别区 (红色) - 红绿灯
+  delivery_entry_1: [2.0, -2.0]     # 送货入口1 (紫色)
+  delivery_entry_2: [2.0, -1.0]     # 送货入口2
+  goal: [-2.0, 2.0]                 # 终点/入库区
 
-# 物品价格表
+# 物品价格表 (单位: 元)
 items:
   # 水果类
   apple:
     type: fruit
     price: 3.5
+    label_cn: "苹果"
   banana:
     type: fruit
     price: 4.0
+    label_cn: "香蕉"
   orange:
     type: fruit
     price: 3.0
+    label_cn: "橙子"
 
   # 蔬菜类
   tomato:
     type: vegetable
     price: 2.5
+    label_cn: "西红柿"
   cucumber:
     type: vegetable
     price: 2.0
+    label_cn: "黄瓜"
   carrot:
     type: vegetable
     price: 1.5
+    label_cn: "胡萝卜"
 
   # 饮料类
   water:
     type: drink
     price: 1.5
+    label_cn: "矿泉水"
   juice:
     type: drink
     price: 3.0
+    label_cn: "果汁"
   cola:
     type: drink
     price: 2.5
+    label_cn: "可乐"
 
   # 甜品类
   cake:
     type: dessert
     price: 5.0
+    label_cn: "蛋糕"
   cookie:
     type: dessert
     price: 4.0
+    label_cn: "饼干"
   icecream:
     type: dessert
     price: 4.5
+    label_cn: "冰淇淋"
 
 # 任务参数
 mission:
-  budget: 20.0           # 初始预算 (元)
-  sim_timeout: 180       # 仿真任务超时 (秒)
-  startup_timeout: 60    # 启动超时 (秒)
-  stop_timeout: 60       # 停止超时 (秒)
-  collision_timeout: 30  # 碰撞超时 (秒)
+  budget: 20.0              # 初始预算 (元)
+  sim_timeout: 180          # 仿真任务超时 (秒)
+  startup_timeout: 60       # 启动超时 (秒)
+  stop_timeout: 60          # 停止超时 (秒)
+  collision_timeout: 30     # 碰撞超时 (秒)
+  speech_start_timeout: 30  # 停车后语音播报开始时限 (秒)
+  speech_finish_timeout: 60 # 语音播报完成时限 (秒)
 
 # 语音参数
 voice:
   wakeup_word: "小飞小飞快速出发执行任务"
   language: "zh_CN"
+  sensitivity: 0.5

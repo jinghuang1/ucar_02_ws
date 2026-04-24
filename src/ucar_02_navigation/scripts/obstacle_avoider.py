@@ -34,7 +34,7 @@ class ObstacleAvoider:
         self.current_cmd_vel = Twist()
 
         # 发布者
-        self.cmd_vel_pub = rospy.Publisher('/cmd_vel', Twist, queue_size=10)
+        self.cmd_vel_pub = rospy.Publisher('/cmd_vel_obstacle', Twist, queue_size=10)
         self.status_pub = rospy.Publisher('/navigation/obstacle_status', String, queue_size=10)
 
         # 订阅者

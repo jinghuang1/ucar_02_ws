@@ -23,7 +23,10 @@
     <!-- 任务管理模块 -->
     <include file="$(find ucar_02_tasks)/launch/tasks.launch"/>
 
-    <!-- 节点管理器 -->
+    <!-- cmd_vel 多路复用器 -->
+    <node pkg="ucar_02_bringup" type="cmd_vel_multiplexer.py" name="cmd_vel_multiplexer" output="screen"/>
+
+    <!-- 主控制器 -->
     <node pkg="ucar_02_bringup" type="main_controller.py" name="main_controller" output="screen">
         <param name="debug" value="$(arg debug)"/>
     </node>

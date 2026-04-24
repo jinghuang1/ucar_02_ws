@@ -1,0 +1,49 @@
+# DWA 局部路径规划器参数
+# 适用于比赛场地的小型差速驱动机器人
+
+DWAPlannerROS:
+  # 速度约束
+  max_vel_x: 0.3
+  min_vel_x: -0.1
+  max_vel_y: 0.0
+  min_vel_y: 0.0
+  max_vel_theta: 1.0
+  min_vel_theta: -1.0
+  min_in_place_vel_theta: 0.3
+
+  # 加速度约束
+  acc_lim_x: 0.5
+  acc_lim_y: 0.0
+  acc_lim_theta: 1.0
+  acc_limit_trans: 0.5
+
+  # 目标容忍度
+  xy_goal_tolerance: 0.15
+  yaw_goal_tolerance: 0.3
+  latch_xy_goal_tolerance: false
+
+  # 前向模拟参数
+  sim_time: 1.5
+  sim_granularity: 0.025
+  vx_samples: 20
+  vtheta_samples: 40
+  angular_sim_granularity: 0.025
+
+  # 轨迹评分参数
+  path_distance_bias: 32.0
+  goal_distance_bias: 24.0
+  occdist_scale: 0.01
+  forward_point_distance: 0.325
+
+  # 振荡抑制
+  oscillation_reset_dist: 0.05
+
+  # 其他
+  dwa: true
+  holonomic_robot: false
+  meter_scoring: true
+  publish_traj_pc: true
+  publish_cost_grid_pc: true
+
+  # 修剪计划
+  prune_plan: true

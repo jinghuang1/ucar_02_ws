@@ -43,7 +43,7 @@ class NavigationManager:
         self.cmd_vel_pub = rospy.Publisher('/cmd_vel', Twist, queue_size=10)
 
         # 订阅者
-        rospy.Subscriber('/voice/command', String, self.voice_command_callback)
+        rospy.Subscriber('/navigation/goal', String, self.nav_goal_callback)
         rospy.Subscriber('/task_state', String, self.task_state_callback)
         rospy.Subscriber('/odom', Odometry, self.odom_callback)
         rospy.Subscriber('/vision/line_status', String, self.line_status_callback)
@@ -54,8 +54,8 @@ class NavigationManager:
         """里程计回调"""
         self.current_pose = msg.pose.pose
 
-    def voice_command_callback(self, msg):
-        """语音命令回调"""
+    def nav_goal_callback(self, msg):
+        """导航目标回调"""
         try:
             data = json.loads(msg.data)
             goal_name = data.get('goal', '')
@@ -64,7 +64,7 @@ class NavigationManager:
                 self.navigate_to_area(goal_name)
 
         except json.JSONDecodeError:
-            rospy.logwarn("语音命令解析失败")
+            rospy.logwarn("导航目标解析失败")
 
     def task_state_callback(self, msg):
         """任务状态回调"""

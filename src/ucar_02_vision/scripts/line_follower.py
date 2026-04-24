@@ -48,7 +48,7 @@ class LineFollower:
         self.last_filtered_error = 0
 
         # 发布者
-        self.cmd_vel_pub = rospy.Publisher('/cmd_vel', Twist, queue_size=10)
+        self.cmd_vel_pub = rospy.Publisher('/cmd_vel_line', Twist, queue_size=10)
         self.result_pub = rospy.Publisher('/vision/line_result', String, queue_size=10)
 
         # 订阅者

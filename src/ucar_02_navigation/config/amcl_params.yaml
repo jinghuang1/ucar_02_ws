@@ -1,0 +1,37 @@
+# AMCL 定位参数配置
+# 适用于 5x5m 比赛场地
+
+# 粒子滤波器参数
+min_particles: 100
+max_particles: 5000
+kld_err: 0.01
+kld_z: 0.99
+
+# 更新参数
+update_min_d: 0.2
+update_min_a: 0.5
+resample_interval: 2
+transform_tolerance: 1.0
+
+# 初始位姿
+initial_pose_x: 0.0
+initial_pose_y: 0.0
+initial_pose_a: 0.0
+
+# 激光模型参数（likelihood_field 模型）
+laser_likelihood_max_dist: 2.0
+laser_max_beams: 60
+
+# 里程计模型参数
+odom_model_type: diff-corrected
+odom_alpha1: 0.2
+odom_alpha2: 0.2
+odom_alpha3: 0.2
+odom_alpha4: 0.2
+
+# 恢复行为
+recovery_alpha_slow: 0.001
+recovery_alpha_fast: 0.1
+
+# 机器人底座半径（用于碰撞检测）
+laser_model_type: likelihood_field

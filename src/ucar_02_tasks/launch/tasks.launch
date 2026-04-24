@@ -1,14 +1,19 @@
 <?xml version="1.0"?>
 <launch>
+    <!-- 任务管理模块启动文件 -->
 
-  <!-- 任务管理器节点 -->
-  <node pkg="ucar_02_tasks" type="task_manager.py" name="task_manager" output="screen">
-    <param name="debug" value="$(arg debug)"/>
-  </node>
+    <arg name="debug" default="false" doc="Enable debug mode"/>
+    <arg name="budget" default="20.0" doc="Initial budget for task planning"/>
 
-  <!-- 任务规划器节点 -->
-  <node pkg="ucar_02_tasks" type="task_planner.py" name="task_planner" output="screen">
-    <param name="budget" value="$(arg budget)"/>
-  </node>
+    <!-- 任务管理器节点 -->
+    <node pkg="ucar_02_tasks" type="task_manager.py" name="task_manager" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+    </node>
+
+    <!-- 任务规划器节点 -->
+    <node pkg="ucar_02_tasks" type="task_planner.py" name="task_planner" output="screen">
+        <param name="debug" value="$(arg debug)"/>
+        <param name="budget" value="$(arg budget)"/>
+    </node>
 
 </launch>

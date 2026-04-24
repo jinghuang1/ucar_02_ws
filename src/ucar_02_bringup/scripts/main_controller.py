@@ -51,12 +51,13 @@ class MainController:
         # 发布者
         self.cmd_vel_pub = rospy.Publisher('/cmd_vel', Twist, queue_size=10)
         self.state_pub = rospy.Publisher('/task_state', String, queue_size=10)
-        self.voice_cmd_pub = rospy.Publisher('/voice/command', String, queue_size=10)
+        self.nav_goal_pub = rospy.Publisher('/navigation/goal', String, queue_size=10)
         self.speech_pub = rospy.Publisher('/voice/speak', String, queue_size=10)
 
         # 订阅者
         rospy.Subscriber('/voice/wakeup', Bool, self.wakeup_callback)
         rospy.Subscriber('/voice/intent', String, self.intent_callback)
+        rospy.Subscriber('/voice/command', String, self.voice_command_callback)
         rospy.Subscriber('/vision/qrcode', String, self.qrcode_callback)
         rospy.Subscriber('/vision/object', String, self.object_callback)
         rospy.Subscriber('/vision/road_sign', String, self.road_sign_callback)
@@ -82,8 +83,53 @@ class MainController:
         try:
             intent = json.loads(msg.data)
             rospy.loginfo(f"识别到意图: {intent}")
+            self.handle_voice_intent(intent)
         except json.JSONDecodeError:
             rospy.logwarn("意图解析失败")
+
+    def voice_command_callback(self, msg):
+        """语音命令回调 (来自voice_manager)"""
+        try:
+            data = json.loads(msg.data)
+            action = data.get('action', '')
+            if action == 'start':
+                self.start_mission()
+            elif action == 'stop':
+                self.stop_robot()
+                self.speak("任务已停止")
+            elif action == 'cancel':
+                self.stop_robot()
+                self.transition_to(TaskState.IDLE)
+                self.speak("任务已取消")
+        except json.JSONDecodeError:
+            rospy.logwarn("语音命令解析失败")
+
+    def handle_voice_intent(self, intent):
+        """处理语音意图"""
+        action = intent.get('action', '')
+        if action == 'start':
+            if self.current_state == TaskState.IDLE:
+                self.start_mission()
+        elif action == 'stop':
+            self.stop_robot()
+        elif action == 'repeat':
+            # 重复最后一条语音播报
+            pass
+        elif action == 'status':
+            state_names = {
+                TaskState.IDLE: "空闲",
+                TaskState.WAKE_UP: "已唤醒",
+                TaskState.TASK_RECEIVE: "领取任务中",
+                TaskState.PICKING_REAL: "拣货中",
+                TaskState.PICKING_SIM: "仿真拣货中",
+                TaskState.ROAD_SIGN_RECOGNITION: "路标识别中",
+                TaskState.LINE_FOLLOWING: "巡线中",
+                TaskState.OBSTACLE_AVOIDANCE: "避障中",
+                TaskState.DELIVERY: "送货中",
+                TaskState.FINISHED: "已完成",
+            }
+            cn_state = state_names.get(self.current_state, "未知")
+            self.speak(f"当前状态: {cn_state}，已花费{self.total_cost}元")
 
     def qrcode_callback(self, msg):
         """二维码识别回调"""
@@ -209,7 +255,7 @@ class MainController:
         """发送导航目标"""
         msg = String()
         msg.data = json.dumps({'goal': goal_name})
-        self.voice_cmd_pub.publish(msg)
+        self.nav_goal_pub.publish(msg)
 
     def stop_robot(self):
         """停止机器人"""

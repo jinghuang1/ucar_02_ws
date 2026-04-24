@@ -1,4 +1,5 @@
 # 视觉模块参数配置
+# 适配"智慧生活挑战赛"比赛任务
 
 # 摄像头参数
 camera:
@@ -11,37 +12,66 @@ camera:
 # 二维码识别参数
 qrcode:
   enabled: true
-  detection_area: [0.2, 0.2, 0.8, 0.8]  # 检测区域 [x1, y1, x2, y2] (比例)
+  detection_area: [0.1, 0.1, 0.9, 0.9]  # 检测区域 [x1, y1, x2, y2] (比例)
   min_size: 50                          # 最小二维码尺寸 (像素)
   timeout: 5.0                          # 识别超时 (秒)
 
-# 物体识别参数
+# 物体识别参数 — 比赛物品为水果/蔬菜/饮料/甜品四类
 object:
   enabled: true
   model_path: "$(find ucar_02_vision)/models/MobileNetSSD_deploy.caffemodel"
   label_path: "$(find ucar_02_vision)/models/object_labels.txt"
-  confidence_threshold: 0.6
-  detection_classes: ["bottle", "chair", "person", "car", "dog"]
+  confidence_threshold: 0.5
+  detection_classes:
+    - apple
+    - banana
+    - orange
+    - tomato
+    - cucumber
+    - carrot
+    - water
+    - juice
+    - cola
+    - cake
+    - cookie
+    - icecream
 
-# 路标识别参数
+# 路标识别参数 — 红绿灯识别
 road_sign:
   enabled: true
   template_path: "$(find ucar_02_vision)/templates/"
-  match_threshold: 0.8
+  match_threshold: 0.7
+  # HSV 颜色识别阈值
+  color_ranges:
+    green:
+      lower: [40, 40, 40]
+      upper: [90, 255, 255]
+    red:
+      lower1: [0, 50, 50]
+      upper1: [10, 255, 255]
+      lower2: [170, 50, 50]
+      upper2: [179, 255, 255]
+    yellow:
+      lower: [20, 50, 50]
+      upper: [35, 255, 255]
+  # 圆度阈值
+  circularity_threshold: 0.6
+  # 最小圆形面积
+  min_circle_area: 200
   signs:
     - name: "green_light"
-      file: "green_light.png"
       color: "green"
     - name: "red_light"
-      file: "red_light.png"
       color: "red"
+    - name: "yellow_light"
+      color: "yellow"
 
 # 视觉巡线参数
 line_following:
   enabled: true
   roi: [0, 240, 640, 240]      # ROI区域 [x, y, width, height]
   line_color: "white"          # 巡线颜色
-  line_width_range: [10, 30]   # 线宽范围 (像素)
+  line_width_range: [8, 40]    # 线宽范围 (像素)
   pid:
     kp: 0.5
     ki: 0.01

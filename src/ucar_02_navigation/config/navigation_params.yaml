@@ -1,22 +1,24 @@
-# 导航模块参数配置
+# U-CAR-02 导航模块参数配置
+# 坐标系: 以场地中心为原点 (0,0)，单位: 米
+# 场地尺寸: 5.0m × 5.0m
 
 # 场地地图参数
 map:
   resolution: 0.05          # 地图分辨率 (m/pixel)
-  width: 100                # 地图宽度 (pixels)
-  height: 100               # 地图高度 (pixels)
-  origin: [0.0, 0.0, 0.0]   # 地图原点
+  width: 120                 # 地图宽度 (pixels) 覆盖6m
+  height: 120                # 地图高度 (pixels) 覆盖6m
+  origin: [-3.0, -3.0, 0.0] # 地图原点
 
-# 各区域坐标 (米)
+# 各区域坐标 (米) - 与 simulation/competition.world 对齐
 areas:
-  start: [0.0, 0.0, 0.0]              # 启动区
-  task_receive: [2.0, 1.5, 0.0]       # 任务领取区
-  pick_area: [1.0, 3.0, 0.0]          # 拣货区
-  wait_area: [1.5, 1.5, 0.0]          # 任务等待区
-  road_sign: [2.5, 2.0, 0.0]          # 路标识别区
-  delivery_entry_1: [3.0, 1.0, 0.0]   # 送货入口1
-  delivery_entry_2: [3.0, 3.0, 0.0]   # 送货入口2
-  goal: [4.0, 4.0, 0.0]               # 终点
+  start: [-2.0, -2.0, 0.0]                # 启动区 (绿色)
+  task_receive: [-2.0, 0.0, 0.0]          # 任务领取区 (蓝色)
+  pick_area: [0.0, 2.0, 0.0]              # 拣货区 (黄色)
+  wait_area: [0.0, 1.0, 0.0]             # 任务等待区
+  road_sign: [2.0, 0.0, 0.0]              # 路标识别区 (红色)
+  delivery_entry_1: [2.0, -2.0, 0.0]      # 送货入口1 (紫色)
+  delivery_entry_2: [2.0, -1.0, 0.0]      # 送货入口2
+  goal: [-2.0, 2.0, 0.0]                  # 终点
 
 # move_base参数
 move_base:
@@ -32,7 +34,7 @@ global_planner:
   allow_unknown: true
   default_tolerance: 0.2
 
-# 局部路径规划器 (dwa)
+# 局部路径规划器（参数在 base_local_planner_params.yaml）
 local_planner:
   max_vel_x: 0.3
   min_vel_x: -0.1
